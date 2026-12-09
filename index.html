@@ -1171,5 +1171,15 @@ function fillSelect(el, label, values, counts){
   setView(S.view);
 })();
 </script>
+<!-- 방문자 집계 (GoatCounter, 쿠키 없음) : 통계는 seogucoupon.goatcounter.com 에서 로그인 후 확인 -->
+<script>
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.a'); if (!a) return;
+  const card = a.closest('.store'); const name = card ? card.querySelector('h2').textContent : '';
+  const app = a.href.includes('kakao') ? '카카오맵' : '네이버지도';
+  try { window.goatcounter && window.goatcounter.count({ path: 'click/' + app + '/' + name, title: name + ' (' + app + ')', event: true }); } catch (_) {}
+});
+</script>
+<script data-goatcounter="https://seogucoupon.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
